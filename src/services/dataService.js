@@ -1,5 +1,6 @@
 import Papa from 'papaparse';
 
+const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQA80P0DY0EVUbyfyC9ll9GLJ8qtjSAhr2Vl2Vgqm9cAQUXMbCNEvrGvRcA1Wc8OBXxED1sH0F73TQT/pub?gid=0&single=true&output=csv';
 const LOCAL_BACKUP_CSV_URL = './dog_bites.csv';
 
 export function parseAge(ageStr) {
@@ -57,13 +58,27 @@ export function parseWeek(dateStr) {
 
 export async function fetchDogBiteData() {
   let csvText = '';
-  let source = 'Updated Local Dataset (2023–2026)';
+  let source = 'Live Google Sheets';
 
-  const res = await fetch(LOCAL_BACKUP_CSV_URL, { cache: 'no-cache' });
-  if (!res.ok) {
-    throw new Error(`Failed to load dataset (HTTP ${res.status})`);
+  try {
+    const response = await fetch(GOOGLE_SHEET_CSV_URL, { cache: 'no-cache' });
+    if (response.ok) {
+      csvText = await response.text();
+      if (!csvText.includes('Year,Month')) {
+        throw new Error('Invalid CSV structure from live endpoint');
+      }
+    } else {
+      throw new Error(`HTTP ${response.status}`);
+    }
+  } catch (err) {
+    console.warn('Could not fetch from live Google Sheets, loading local backup dataset...', err);
+    const backupRes = await fetch(LOCAL_BACKUP_CSV_URL, { cache: 'no-cache' });
+    if (!backupRes.ok) {
+      throw new Error(`Failed to load dataset (HTTP ${backupRes.status})`);
+    }
+    csvText = await backupRes.text();
+    source = 'Local Dataset Backup';
   }
-  csvText = await res.text();
 
   return new Promise((resolve, reject) => {
     Papa.parse(csvText, {
@@ -107,12 +122,12 @@ export async function fetchDogBiteData() {
             ageStr: (row['Age'] || '').trim(),
             ageNum,
             ageGroup: getAgeGroup(ageNum),
-            address: (row['Patient Address'] || '').trim(),
+            address: (row['Address'] || row['Patient Address'] || '').trim(),
             area: (row['Area'] || '').trim(),
             dateOfOnset,
             facilityName: (row['Facility Name'] || 'Unspecified Facility').trim(),
-            zoneName: (row['Zone Name'] || 'Unspecified Zone').trim(),
-            wardNo: (row['Ward No.'] || 'Unspecified Ward').trim(),
+            zoneName: (row['Zone'] || row['Zone Name'] || 'Unspecified Zone').trim(),
+            wardNo: (row['Prabhag'] || row['Ward No.'] || 'Unspecified Ward').trim(),
             deathRaw,
             deathCategory,
             isDeath: deathCategory !== 'None',
