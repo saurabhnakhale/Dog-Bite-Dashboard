@@ -11,6 +11,7 @@ import {
   Filler
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
+import { boldDataLabelsPlugin } from '../utils/dataLabelsPlugin';
 
 ChartJS.register(
   CategoryScale,
@@ -20,7 +21,8 @@ ChartJS.register(
   Title,
   Tooltip,
   Legend,
-  Filler
+  Filler,
+  boldDataLabelsPlugin
 );
 
 export default function MonthlyTrendChart({ monthlyCounts, yearlyTrends, onSelectMonth }) {
@@ -110,6 +112,7 @@ export default function MonthlyTrendChart({ monthlyCounts, yearlyTrends, onSelec
   const options = {
     responsive: true,
     maintainAspectRatio: false,
+    layout: { padding: { top: 22, right: 14 } },
     onClick: (event, elements) => {
       if (elements && elements.length > 0 && viewMode === 'monthly') {
         const index = elements[0].index;

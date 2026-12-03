@@ -8,8 +8,9 @@ import {
   Legend
 } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
+import { boldDataLabelsPlugin } from '../utils/dataLabelsPlugin';
 
-ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
+ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend, boldDataLabelsPlugin);
 
 export default function AgeBySexChart({ ageSexData }) {
   const ageLabels = ['0-5', '6-12', '13-18', '19-35', '36-60', '60+'];
@@ -37,6 +38,7 @@ export default function AgeBySexChart({ ageSexData }) {
   const options = {
     responsive: true,
     maintainAspectRatio: false,
+    layout: { padding: { top: 22 } },
     plugins: {
       legend: {
         position: 'top',

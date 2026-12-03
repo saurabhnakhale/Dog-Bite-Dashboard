@@ -68,7 +68,8 @@ export default function ZoneSeasonHeatmap({ zoneSeasonMatrix, zonesList }) {
                       key={season}
                       style={{
                         backgroundColor: getCellBgColor(count),
-                        color: getCellTextColor(count)
+                        color: getCellTextColor(count),
+                        fontWeight: '700'
                       }}
                       title={`${zone} during ${season}: ${count.toLocaleString()} cases`}
                     >

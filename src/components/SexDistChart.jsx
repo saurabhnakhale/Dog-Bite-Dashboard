@@ -6,8 +6,9 @@ import {
   Legend
 } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
+import { boldDataLabelsPlugin } from '../utils/dataLabelsPlugin';
 
-ChartJS.register(ArcElement, Tooltip, Legend);
+ChartJS.register(ArcElement, Tooltip, Legend, boldDataLabelsPlugin);
 
 export default function SexDistChart({ genderCounts, totalCount }) {
   const labels = Object.keys(genderCounts);

@@ -9,8 +9,7 @@ import TopWardsChart from './components/TopWardsChart';
 import ZoneSeasonHeatmap from './components/ZoneSeasonHeatmap';
 import PatientTable from './components/PatientTable';
 import { fetchDogBiteData } from './services/dataService';
-import Papa from 'papaparse';
-import { Download, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import dogBiteLogo from './assets/dog_bite_logo.jpg';
 import ncdcLogo from './assets/ncdc_logo.png';
 
@@ -27,9 +26,6 @@ export default function App() {
     month: [],
     zone: [],
     prabhag: [],
-    gender: [],
-    ageGroup: [],
-    search: '',
   });
 
   const loadData = async () => {
@@ -59,20 +55,6 @@ export default function App() {
       if (filters.month.length > 0 && !filters.month.includes(item.month)) return false;
       if (filters.zone.length > 0 && !filters.zone.includes(item.zoneName)) return false;
       if (filters.prabhag.length > 0 && !filters.prabhag.includes(item.wardNo)) return false;
-      if (filters.gender.length > 0 && !filters.gender.includes(item.gender)) return false;
-      if (filters.ageGroup.length > 0 && !filters.ageGroup.includes(item.ageGroup)) return false;
-
-      if (filters.search) {
-        const q = filters.search.toLowerCase();
-        const matchName = item.patientName.toLowerCase().includes(q);
-        const matchAddress = item.address.toLowerCase().includes(q);
-        const matchWard = item.wardNo.toLowerCase().includes(q);
-        const matchFacility = item.facilityName.toLowerCase().includes(q);
-        const matchContact = item.contact.toLowerCase().includes(q);
-        if (!matchName && !matchAddress && !matchWard && !matchFacility && !matchContact) {
-          return false;
-        }
-      }
 
       return true;
     });
@@ -187,37 +169,6 @@ export default function App() {
     };
   }, [filteredData]);
 
-  // CSV Export
-  const handleExportCSV = () => {
-    if (filteredData.length === 0) return;
-    const exportRows = filteredData.map(r => ({
-      Year: r.year,
-      Month: r.month,
-      Season: r.season,
-      'Patient Name': r.patientName,
-      'Contact Number': r.contact,
-      Gender: r.gender,
-      Age: r.ageStr || r.ageNum,
-      'Patient Address': r.address,
-      Area: r.area,
-      'Date Of Onset': r.dateOfOnset,
-      'Facility Name': r.facilityName,
-      'Zone Name': r.zoneName,
-      'Ward No.': r.wardNo,
-      'Death (NMC/Outside)': r.deathRaw || r.deathCategory,
-    }));
-
-    const csv = Papa.unparse(exportRows);
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', `dog_bites_export_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
   const handleResetFilters = () => {
     setFilters({
       year: [],
@@ -225,9 +176,6 @@ export default function App() {
       month: [],
       zone: [],
       prabhag: [],
-      gender: [],
-      ageGroup: [],
-      search: '',
     });
   };
 
@@ -284,9 +232,6 @@ export default function App() {
           <button className="btn-clear" onClick={loadData} title="Refresh Live Google Sheets Data">
             <RefreshCw size={14} style={{ display: 'inline', marginRight: '0.3rem' }} /> Refresh
           </button>
-          <button className="btn-clear" onClick={handleExportCSV} style={{ background: '#1c1917', color: '#ffffff', borderColor: '#1c1917' }}>
-            <Download size={14} style={{ display: 'inline', marginRight: '0.3rem' }} /> Export CSV
-          </button>
         </div>
       </div>
 
@@ -297,8 +242,6 @@ export default function App() {
         years={filterOptions.years}
         months={filterOptions.months}
         seasons={filterOptions.seasons}
-        genders={filterOptions.genders}
-        ageGroups={filterOptions.ageGroups}
         zones={filterOptions.zones}
         wards={filterOptions.wards}
         onReset={handleResetFilters}

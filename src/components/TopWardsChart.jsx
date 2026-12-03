@@ -7,8 +7,9 @@ import {
   Tooltip
 } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
+import { boldDataLabelsPlugin } from '../utils/dataLabelsPlugin';
 
-ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip);
+ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, boldDataLabelsPlugin);
 
 export default function TopWardsChart({ wardsData }) {
   const mappedWards = wardsData.filter(w => w.name && w.name !== 'Unspecified Ward').slice(0, 8);
@@ -29,6 +30,7 @@ export default function TopWardsChart({ wardsData }) {
     indexAxis: 'y',
     responsive: true,
     maintainAspectRatio: false,
+    layout: { padding: { right: 48 } },
     plugins: {
       legend: { display: false },
       tooltip: {
