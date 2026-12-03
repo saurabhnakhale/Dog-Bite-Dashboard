@@ -16,9 +16,10 @@ export default function KpiCards({ stats, filteredData }) {
   const topSeasonShort = topSeason.name.replace(/\s*\([^)]*\)/, '');
   const topSeasonPct = totalCases > 0 ? ((topSeason.count / totalCases) * 100).toFixed(1) : 0;
 
-  // 3. Highest Zone
+  // 3. Highest Zone (exclude Unspecified Zone)
   let topZone = { name: 'N/A', count: 0 };
   Object.keys(stats.zoneSeasonMatrix || {}).forEach((zone) => {
+    if (zone === 'Unspecified Zone') return;
     let zoneTotal = 0;
     Object.values(stats.zoneSeasonMatrix[zone]).forEach((c) => (zoneTotal += c));
     if (zoneTotal > topZone.count) {

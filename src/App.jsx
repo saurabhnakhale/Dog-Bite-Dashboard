@@ -144,7 +144,7 @@ export default function App() {
     const genderCounts = {};
     const ageSexData = { male: {}, female: {} };
     const wardCounts = {};
-    const yearlyTrends = { '2024': {}, '2025': {}, '2026': {} };
+    const yearlyTrends = { '2023': {}, '2024': {}, '2025': {}, '2026': {} };
     const zoneSeasonMatrix = {};
 
     filteredData.forEach(r => {

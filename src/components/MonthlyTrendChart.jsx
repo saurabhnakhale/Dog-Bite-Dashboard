@@ -55,10 +55,20 @@ export default function MonthlyTrendChart({ monthlyCounts, yearlyTrends, onSelec
     ]
   };
 
-  // 2. Yearly Comparative Line Chart Data (2024 vs 2025 vs 2026)
+  // 2. Yearly Comparative Line Chart Data (2023 vs 2024 vs 2025 vs 2026)
   const yearlyDatasets = {
     labels: monthsOrder.map(m => m.substring(0, 3)),
     datasets: [
+      {
+        label: '2023 Trend',
+        data: monthsOrder.map(m => yearlyTrends['2023']?.[m] || 0),
+        borderColor: '#f59e0b',
+        backgroundColor: 'rgba(245, 158, 11, 0.08)',
+        fill: true,
+        tension: 0.35,
+        borderWidth: 3,
+        pointRadius: 4,
+      },
       {
         label: '2024 Trend',
         data: monthsOrder.map(m => yearlyTrends['2024']?.[m] || 0),
@@ -137,7 +147,7 @@ export default function MonthlyTrendChart({ monthlyCounts, yearlyTrends, onSelec
           <div className="viz-title">Incidents Line Trend Chart</div>
           <div className="viz-subtitle">
             {viewMode === 'monthly' && 'Monthly trend line coloured by season. Click a point to filter.'}
-            {viewMode === 'yearly' && 'Comparative yearly trend lines across 2024, 2025, and 2026.'}
+            {viewMode === 'yearly' && 'Comparative yearly trend lines across 2023, 2024, 2025, and 2026.'}
           </div>
         </div>
 

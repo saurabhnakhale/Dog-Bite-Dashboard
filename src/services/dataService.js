@@ -1,7 +1,6 @@
 import Papa from 'papaparse';
 
-const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQA80P0DY0EVUbyfyC9ll9GLJ8qtjSAhr2Vl2Vgqm9cAQUXMbCNEvrGvRcA1Wc8OBXxED1sH0F73TQT/pub?output=csv';
-const LOCAL_BACKUP_CSV_URL = '/dog_bites.csv';
+const LOCAL_BACKUP_CSV_URL = './dog_bites.csv';
 
 export function parseAge(ageStr) {
   if (!ageStr) return null;
@@ -58,24 +57,13 @@ export function parseWeek(dateStr) {
 
 export async function fetchDogBiteData() {
   let csvText = '';
-  let source = 'Live Google Sheets';
+  let source = 'Updated Local Dataset (2023–2026)';
 
-  try {
-    const response = await fetch(GOOGLE_SHEET_CSV_URL, { cache: 'no-cache' });
-    if (response.ok) {
-      csvText = await response.text();
-      if (!csvText.includes('Year,Month')) {
-        throw new Error('Invalid CSV structure from live endpoint');
-      }
-    } else {
-      throw new Error(`HTTP ${response.status}`);
-    }
-  } catch (err) {
-    console.warn('Could not fetch from live Google Sheets, loading local backup dataset...', err);
-    const backupRes = await fetch(LOCAL_BACKUP_CSV_URL);
-    csvText = await backupRes.text();
-    source = 'Local Dataset Backup';
+  const res = await fetch(LOCAL_BACKUP_CSV_URL, { cache: 'no-cache' });
+  if (!res.ok) {
+    throw new Error(`Failed to load dataset (HTTP ${res.status})`);
   }
+  csvText = await res.text();
 
   return new Promise((resolve, reject) => {
     Papa.parse(csvText, {
