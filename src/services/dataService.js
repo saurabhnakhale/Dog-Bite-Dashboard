@@ -61,7 +61,7 @@ export async function fetchDogBiteData() {
   let source = 'Live Google Sheets';
 
   try {
-    const response = await fetch(GOOGLE_SHEET_CSV_URL, { cache: 'no-cache' });
+    const response = await fetch(GOOGLE_SHEET_CSV_URL);
     if (response.ok) {
       csvText = await response.text();
       if (!csvText.includes('Year,Month')) {
