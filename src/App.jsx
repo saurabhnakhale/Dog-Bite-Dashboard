@@ -7,7 +7,6 @@ import AgeBySexChart from './components/AgeBySexChart';
 import SexDistChart from './components/SexDistChart';
 import TopWardsChart from './components/TopWardsChart';
 import ZoneSeasonHeatmap from './components/ZoneSeasonHeatmap';
-import PatientTable from './components/PatientTable';
 import { fetchDogBiteData } from './services/dataService';
 import { RefreshCw } from 'lucide-react';
 import dogBiteLogo from './assets/dog_bite_logo.jpg';
@@ -280,9 +279,6 @@ export default function App() {
           zonesList={filterOptions.zones}
         />
       </div>
-
-      {/* Patient Records Explorer Table */}
-      <PatientTable data={filteredData} />
     </div>
   );
 }
